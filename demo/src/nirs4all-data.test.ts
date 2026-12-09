@@ -1,13 +1,14 @@
 import { existsSync, readFileSync, readdirSync } from "node:fs";
 import { createRequire } from "node:module";
 import { describe, expect, it } from "vitest";
-import { importFiles, type FormatsRuntime, type IoRuntime } from "./dataset-io";
+import * as io from "../vendor/io-browser-owner/nirs4all_io_wasm.js";
+import { importFiles, type FormatsRuntime } from "./dataset-io";
 import type { RepetitionDeclaration } from "./dataset";
 
 // Real datasets from the sibling nirs4all-data checkout; skipped where it is absent (CI).
 const root = new URL("../../../nirs4all-data/", import.meta.url);
 const require = createRequire(import.meta.url);
-const io = require("@nirs4all/io-wasm") as IoRuntime;
+io.initSync({ module: readFileSync(new URL("../vendor/io-browser-owner/nirs4all_io_wasm_bg.wasm", import.meta.url)) });
 const formats = require("@nirs4all/formats-wasm") as FormatsRuntime;
 const load = (dir: string, repetition?: RepetitionDeclaration) => {
   const path = new URL(`${dir}/`, root);

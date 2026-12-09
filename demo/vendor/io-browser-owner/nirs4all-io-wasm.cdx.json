@@ -5,29 +5,29 @@
   "metadata": {
     "component": {
       "type": "library",
-      "bom-ref": "pkg:cargo/nirs4all-io-wasm@0.3.1",
+      "bom-ref": "pkg:cargo/nirs4all-io-wasm@0.4.0",
       "name": "nirs4all-io-wasm",
-      "version": "0.3.1",
+      "version": "0.4.0",
       "licenses": [
         {
           "expression": "CECILL-2.1 OR AGPL-3.0-or-later"
         }
       ],
-      "purl": "pkg:cargo/nirs4all-io-wasm@0.3.1",
+      "purl": "pkg:cargo/nirs4all-io-wasm@0.4.0",
       "externalReferences": [
         {
           "type": "vcs",
-          "url": "https://github.com/GBeurier/nirs4all-io/tree/28e47c9d6491b83a31dd36a25f2b0a35eeab9860"
+          "url": "https://github.com/GBeurier/nirs4all-io/tree/c1c3cdfa0e394ef696c56ac65bfabdef1b65a468"
         }
       ],
       "properties": [
         {
           "name": "nirs4all:source:commit",
-          "value": "28e47c9d6491b83a31dd36a25f2b0a35eeab9860"
+          "value": "c1c3cdfa0e394ef696c56ac65bfabdef1b65a468"
         },
         {
           "name": "nirs4all:source:tree",
-          "value": "d335cd8accdac067a03cd0977e1c4ccd63d37bfb"
+          "value": "a342170073609eb80ba500e28db5cb4e46ca26d6"
         }
       ]
     }
@@ -395,57 +395,57 @@
     },
     {
       "type": "library",
-      "bom-ref": "pkg:cargo/nirs4all-io-core@0.3.1",
+      "bom-ref": "pkg:cargo/nirs4all-io-core@0.4.0",
       "name": "nirs4all-io-core",
-      "version": "0.3.1",
+      "version": "0.4.0",
       "licenses": [
         {
           "expression": "CECILL-2.1 OR AGPL-3.0-or-later"
         }
       ],
-      "purl": "pkg:cargo/nirs4all-io-core@0.3.1",
+      "purl": "pkg:cargo/nirs4all-io-core@0.4.0",
       "externalReferences": [
         {
           "type": "vcs",
-          "url": "https://github.com/GBeurier/nirs4all-io/tree/28e47c9d6491b83a31dd36a25f2b0a35eeab9860"
+          "url": "https://github.com/GBeurier/nirs4all-io/tree/c1c3cdfa0e394ef696c56ac65bfabdef1b65a468"
         }
       ],
       "properties": [
         {
           "name": "nirs4all:source:commit",
-          "value": "28e47c9d6491b83a31dd36a25f2b0a35eeab9860"
+          "value": "c1c3cdfa0e394ef696c56ac65bfabdef1b65a468"
         },
         {
           "name": "nirs4all:source:tree",
-          "value": "d335cd8accdac067a03cd0977e1c4ccd63d37bfb"
+          "value": "a342170073609eb80ba500e28db5cb4e46ca26d6"
         }
       ]
     },
     {
       "type": "library",
-      "bom-ref": "pkg:cargo/nirs4all-io-wasm@0.3.1",
+      "bom-ref": "pkg:cargo/nirs4all-io-wasm@0.4.0",
       "name": "nirs4all-io-wasm",
-      "version": "0.3.1",
+      "version": "0.4.0",
       "licenses": [
         {
           "expression": "CECILL-2.1 OR AGPL-3.0-or-later"
         }
       ],
-      "purl": "pkg:cargo/nirs4all-io-wasm@0.3.1",
+      "purl": "pkg:cargo/nirs4all-io-wasm@0.4.0",
       "externalReferences": [
         {
           "type": "vcs",
-          "url": "https://github.com/GBeurier/nirs4all-io/tree/28e47c9d6491b83a31dd36a25f2b0a35eeab9860"
+          "url": "https://github.com/GBeurier/nirs4all-io/tree/c1c3cdfa0e394ef696c56ac65bfabdef1b65a468"
         }
       ],
       "properties": [
         {
           "name": "nirs4all:source:commit",
-          "value": "28e47c9d6491b83a31dd36a25f2b0a35eeab9860"
+          "value": "c1c3cdfa0e394ef696c56ac65bfabdef1b65a468"
         },
         {
           "name": "nirs4all:source:tree",
-          "value": "d335cd8accdac067a03cd0977e1c4ccd63d37bfb"
+          "value": "a342170073609eb80ba500e28db5cb4e46ca26d6"
         }
       ]
     },
@@ -1181,7 +1181,7 @@
       "dependsOn": []
     },
     {
-      "ref": "pkg:cargo/nirs4all-io-core@0.3.1",
+      "ref": "pkg:cargo/nirs4all-io-core@0.4.0",
       "dependsOn": [
         "pkg:cargo/csv@1.4.0",
         "pkg:cargo/indexmap@2.14.0",
@@ -1194,10 +1194,10 @@
       ]
     },
     {
-      "ref": "pkg:cargo/nirs4all-io-wasm@0.3.1",
+      "ref": "pkg:cargo/nirs4all-io-wasm@0.4.0",
       "dependsOn": [
         "pkg:cargo/js-sys@0.3.99",
-        "pkg:cargo/nirs4all-io-core@0.3.1",
+        "pkg:cargo/nirs4all-io-core@0.4.0",
         "pkg:cargo/serde-wasm-bindgen@0.6.5",
         "pkg:cargo/serde@1.0.228",
         "pkg:cargo/serde_bytes@0.11.19",

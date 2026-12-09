@@ -1,271 +1,164 @@
 {
   "schema": "nirs4all-web.public-npm-acquisition.v1",
-  "package": "nirs4all-io-wasm",
-  "version": "0.3.1",
+  "package": "@nirs4all/io-wasm",
+  "version": "0.4.0",
   "source": {
-    "kind": "owner-provided-browser-build-from-public-tag",
     "repository": "https://github.com/GBeurier/nirs4all-io",
-    "commit": "28e47c9d6491b83a31dd36a25f2b0a35eeab9860",
-    "tree": "d335cd8accdac067a03cd0977e1c4ccd63d37bfb",
-    "tag": "v0.3.1",
-    "browser_artifact_directory": "/mnt/d/nirs4all-owned-compiler-cache-20261107/portable-native-cohort-20261108/io-031-browser-web",
-    "build_reported_by_root": {
-      "tool": "wasm-pack",
-      "version": "0.15.0",
-      "target": "web",
-      "release": true,
-      "locked": true
-    },
-    "owner_node24_initSync_version_smoke": "Passed, reported by Root; not rerun by this staging task.",
-    "package_preparation": "Existing owner scripts/stage_wasm_package.mjs; NPM_PKG_NAME=nirs4all-io-wasm. Locked offline Cargo metadata for legal/SBOM staging, no compilation. Numeric-wire companions copied from the exact same source.",
-    "publication_claimed": false,
-    "artifact_origin": "Exact owner-provided browser loader/WASM/declarations, prepared using the existing owner package helper. Not public npm Node bytes.",
-    "performed_by_web": false
+    "commit": "c1c3cdfa0e394ef696c56ac65bfabdef1b65a468",
+    "tree": "a342170073609eb80ba500e28db5cb4e46ca26d6",
+    "tag": "v0.4.0",
+    "browser_receipt": "https://github.com/GBeurier/nirs4all-io/releases/download/v0.4.0/nirs4all-io-browser-web.provenance.json"
   },
   "acquisition": {
-    "kind": "local-unpublished",
-    "note": "Owner target web build from public v0.3.1/source; not public npm runtime bytes. No build or runtime test during staging.",
-    "files": {
-      "COPY_PROVENANCE.md": {
-        "source": "/home/delete/nirs4all/_implementation/2026-11-03-ecosystem-consolidation/release-integration-20261109/web-quali-public-stage/io-browser-owner-stage-20261109/prepared-owner-package/COPY_PROVENANCE.md",
-        "size": 36889,
-        "sha256": "bcc5be99f7294d5c08992d1538069b94b5c9a3863e46c3fa8be95be486ef60f3"
-      },
-      "LICENSE": {
-        "source": "/home/delete/nirs4all/_implementation/2026-11-03-ecosystem-consolidation/release-integration-20261109/web-quali-public-stage/io-browser-owner-stage-20261109/prepared-owner-package/LICENSE",
-        "size": 34020,
-        "sha256": "d8a6cc31abc16b6748c7a21f21611f5a1ec33f67d22ca23d7da1c19b95496bee"
-      },
-      "LICENSES/AGPL-3.0-or-later.txt": {
-        "source": "/home/delete/nirs4all/_implementation/2026-11-03-ecosystem-consolidation/release-integration-20261109/web-quali-public-stage/io-browser-owner-stage-20261109/prepared-owner-package/LICENSES/AGPL-3.0-or-later.txt",
-        "size": 34020,
-        "sha256": "d8a6cc31abc16b6748c7a21f21611f5a1ec33f67d22ca23d7da1c19b95496bee"
-      },
-      "LICENSES/Apache-2.0.txt": {
-        "source": "/home/delete/nirs4all/_implementation/2026-11-03-ecosystem-consolidation/release-integration-20261109/web-quali-public-stage/io-browser-owner-stage-20261109/prepared-owner-package/LICENSES/Apache-2.0.txt",
-        "size": 9723,
-        "sha256": "62c7a1e35f56406896d7aa7ca52d0cc0d272ac022b5d2796e7d6905db8a3636a"
-      },
-      "LICENSES/BSD-3-Clause.txt": {
-        "source": "/home/delete/nirs4all/_implementation/2026-11-03-ecosystem-consolidation/release-integration-20261109/web-quali-public-stage/io-browser-owner-stage-20261109/prepared-owner-package/LICENSES/BSD-3-Clause.txt",
-        "size": 1459,
-        "sha256": "3cf06aba3588c41c514f6946bb2d757b413ff6491647d474800f55edca75dcb4"
-      },
-      "LICENSES/COMMERCIAL-LICENSE.md": {
-        "source": "/home/delete/nirs4all/_implementation/2026-11-03-ecosystem-consolidation/release-integration-20261109/web-quali-public-stage/io-browser-owner-stage-20261109/prepared-owner-package/LICENSES/COMMERCIAL-LICENSE.md",
-        "size": 670,
-        "sha256": "e62a66dc45d618d419706048b17a840f87d0c0c5c940eadd1cf6ea13c7eae08f"
-      },
-      "LICENSES/COMMERCIAL-LICENSE_FR.md": {
-        "source": "/home/delete/nirs4all/_implementation/2026-11-03-ecosystem-consolidation/release-integration-20261109/web-quali-public-stage/io-browser-owner-stage-20261109/prepared-owner-package/LICENSES/COMMERCIAL-LICENSE_FR.md",
-        "size": 759,
-        "sha256": "7d1fd841891d4cb53836a6aca2fbbf7f36ef3bca540a394a9d94633af34ea3d6"
-      },
-      "LICENSES/CeCILL-2.1.txt": {
-        "source": "/home/delete/nirs4all/_implementation/2026-11-03-ecosystem-consolidation/release-integration-20261109/web-quali-public-stage/io-browser-owner-stage-20261109/prepared-owner-package/LICENSES/CeCILL-2.1.txt",
-        "size": 21778,
-        "sha256": "4ea234937bc7b0aa5247e436690d1eb9324875bc7590ecde50befd38e35190a5"
-      },
-      "LICENSES/MIT.txt": {
-        "source": "/home/delete/nirs4all/_implementation/2026-11-03-ecosystem-consolidation/release-integration-20261109/web-quali-public-stage/io-browser-owner-stage-20261109/prepared-owner-package/LICENSES/MIT.txt",
-        "size": 1078,
-        "sha256": "b05785f9f18e6716bab63424b11454513b9943a222595b70411009202fc592b5"
-      },
-      "LICENSES/Unicode-3.0.txt": {
-        "source": "/home/delete/nirs4all/_implementation/2026-11-03-ecosystem-consolidation/release-integration-20261109/web-quali-public-stage/io-browser-owner-stage-20261109/prepared-owner-package/LICENSES/Unicode-3.0.txt",
-        "size": 1995,
-        "sha256": "f7db81051789b729fea528a63ec4c938fdcb93d9d61d97dc8cc2e9df6d47f2a1"
-      },
-      "LICENSING.md": {
-        "source": "/home/delete/nirs4all/_implementation/2026-11-03-ecosystem-consolidation/release-integration-20261109/web-quali-public-stage/io-browser-owner-stage-20261109/prepared-owner-package/LICENSING.md",
-        "size": 2113,
-        "sha256": "b41ad1d4b8e62c89e42704fc4c9b5bb8a2099a0ad0680d72e95efb57c5d3326c"
-      },
-      "README.md": {
-        "source": "/home/delete/nirs4all/_implementation/2026-11-03-ecosystem-consolidation/release-integration-20261109/web-quali-public-stage/io-browser-owner-stage-20261109/prepared-owner-package/README.md",
-        "size": 7389,
-        "sha256": "2d3c64e66e6b6d9ba2161fdf58f12627dc829ef871c718776a4ef467e604166f"
-      },
-      "THIRD_PARTY_NOTICES.md": {
-        "source": "/home/delete/nirs4all/_implementation/2026-11-03-ecosystem-consolidation/release-integration-20261109/web-quali-public-stage/io-browser-owner-stage-20261109/prepared-owner-package/THIRD_PARTY_NOTICES.md",
-        "size": 5732,
-        "sha256": "c2f5c9061e7bc5a259a2d630330930ce9438f157e9646724824730ce516a5179"
-      },
-      "idiomatic.d.ts": {
-        "source": "/home/delete/nirs4all/_implementation/2026-11-03-ecosystem-consolidation/release-integration-20261109/web-quali-public-stage/io-browser-owner-stage-20261109/prepared-owner-package/idiomatic.d.ts",
-        "size": 2255,
-        "sha256": "76cac94b2829a64977359ea807dd1c84bef41cb60af291c14eb3eecb372ceef0"
-      },
-      "idiomatic.mjs": {
-        "source": "/home/delete/nirs4all/_implementation/2026-11-03-ecosystem-consolidation/release-integration-20261109/web-quali-public-stage/io-browser-owner-stage-20261109/prepared-owner-package/idiomatic.mjs",
-        "size": 2684,
-        "sha256": "a041c2304307eccbe805cfb97868eb2640fafe2fc51da8237e0a535135d1bfa3"
-      },
-      "nirs4all-io-wasm.cdx.json": {
-        "source": "/home/delete/nirs4all/_implementation/2026-11-03-ecosystem-consolidation/release-integration-20261109/web-quali-public-stage/io-browser-owner-stage-20261109/prepared-owner-package/nirs4all-io-wasm.cdx.json",
-        "size": 34796,
-        "sha256": "163586d37a0121d8a208122fba812d65faa1421b2b2eb8e1589bb73506de08c0"
-      },
-      "nirs4all_io_wasm.d.ts": {
-        "source": "/home/delete/nirs4all/_implementation/2026-11-03-ecosystem-consolidation/release-integration-20261109/web-quali-public-stage/io-browser-owner-stage-20261109/prepared-owner-package/nirs4all_io_wasm.d.ts",
-        "size": 6006,
-        "sha256": "330eb68f22da3e42fcbd3495cce4efcaafceb543cecfef649069f6cd2dc5decf"
-      },
-      "nirs4all_io_wasm.js": {
-        "source": "/home/delete/nirs4all/_implementation/2026-11-03-ecosystem-consolidation/release-integration-20261109/web-quali-public-stage/io-browser-owner-stage-20261109/prepared-owner-package/nirs4all_io_wasm.js",
-        "size": 25905,
-        "sha256": "7dd87d55807f43b163cd017a48751cd56273b044bc731be137f1c9256dbee5f7"
-      },
-      "nirs4all_io_wasm_bg.wasm": {
-        "source": "/home/delete/nirs4all/_implementation/2026-11-03-ecosystem-consolidation/release-integration-20261109/web-quali-public-stage/io-browser-owner-stage-20261109/prepared-owner-package/nirs4all_io_wasm_bg.wasm",
-        "size": 2672913,
-        "sha256": "dc9ca20970ff1ae35efc003254d3dda98ecb82f1dbeefcddcebfb96364aaca29"
-      },
-      "nirs4all_io_wasm_bg.wasm.d.ts": {
-        "source": "/home/delete/nirs4all/_implementation/2026-11-03-ecosystem-consolidation/release-integration-20261109/web-quali-public-stage/io-browser-owner-stage-20261109/prepared-owner-package/nirs4all_io_wasm_bg.wasm.d.ts",
-        "size": 1348,
-        "sha256": "a3d3595633d4e94fd368535fcbf68a3027a0266abbad91fd9c8cce3510829241"
-      },
-      "package.json": {
-        "source": "/home/delete/nirs4all/_implementation/2026-11-03-ecosystem-consolidation/release-integration-20261109/web-quali-public-stage/io-browser-owner-stage-20261109/prepared-owner-package/package.json",
-        "size": 1580,
-        "sha256": "846e4d83f32962afb482d55410d200c638fd13c5210b0e6cad5e75c4cbbae192"
-      },
-      "public-dataset.d.ts": {
-        "source": "/home/delete/nirs4all/_implementation/2026-11-03-ecosystem-consolidation/release-integration-20261109/web-quali-public-stage/io-browser-owner-stage-20261109/prepared-owner-package/public-dataset.d.ts",
-        "size": 4765,
-        "sha256": "c5f53b89e2ceb21bc9aafe0d6ed8bd2f037eda58f1a36997ca895ec638c181a8"
-      },
-      "public-dataset.mjs": {
-        "source": "/home/delete/nirs4all/_implementation/2026-11-03-ecosystem-consolidation/release-integration-20261109/web-quali-public-stage/io-browser-owner-stage-20261109/prepared-owner-package/public-dataset.mjs",
-        "size": 31123,
-        "sha256": "ab29fc57e4e78e3c6b49bd3aae026d3f310750c974803b7fa00a44906f621981"
-      },
-      "types/nirs4all-io.d.ts": {
-        "source": "/home/delete/nirs4all/_implementation/2026-11-03-ecosystem-consolidation/release-integration-20261109/web-quali-public-stage/io-browser-owner-stage-20261109/prepared-owner-package/types/nirs4all-io.d.ts",
-        "size": 12078,
-        "sha256": "6d6f5a8c0f445e740c15f81e0c00298bfaa9915eba05a1a53b4a1b2bc35c91f5"
-      },
-      "numeric-wire.mjs": {
-        "source": "/home/delete/nirs4all/_worktrees/2026-11-08-io-owner-cohort/bindings/wasm/numeric-wire.mjs",
-        "size": 1949,
-        "sha256": "82e35e14f51aa49f6ad2da382e26d080e7b4ec84b257b6cf77da52b5410d618b"
-      },
-      "numeric-wire.d.ts": {
-        "source": "/home/delete/nirs4all/_worktrees/2026-11-08-io-owner-cohort/bindings/wasm/numeric-wire.d.ts",
-        "size": 744,
-        "sha256": "48a26a8d6754a59e3d074c3c52351970e3f5725f3991899913bf61810229c0b0"
-      }
+    "kind": "owner-browser-release-and-npm-companions",
+    "npm": {
+      "metadata_url": "https://registry.npmjs.org/@nirs4all/io-wasm/0.4.0",
+      "tarball_url": "https://registry.npmjs.org/@nirs4all/io-wasm/-/io-wasm-0.4.0.tgz",
+      "size": 1136647,
+      "sha256": "41266de8a32f6a9a3db848e33c8acb26ca900457e7f7c9b0afc1fcc0a0cf9e89",
+      "sha1": "f6e10725e7fe47ca1f57a28f3309446ccde1a62a",
+      "integrity": "sha512-7Yl4OimR7DaUTucD6PEAKUY19tZ0bFizejO1hghQ9zDcgNZUPQz8wintgtUCHuBTuPyG2gApfbAdTcfOmSxD0Q=="
     }
   },
   "reproducibility": {
-    "performed_by_web": false,
     "independent_rebuild_claimed": false
   },
   "files": {
     "COPY_PROVENANCE.md": {
-      "size": 36889,
-      "sha256": "bcc5be99f7294d5c08992d1538069b94b5c9a3863e46c3fa8be95be486ef60f3"
+      "size": 38239,
+      "sha256": "87adbeec7f7a594712b1c463bf7674a519887fa29354f09ada1e7371c3d10562",
+      "origin": "https://registry.npmjs.org/@nirs4all/io-wasm/-/io-wasm-0.4.0.tgz"
     },
     "LICENSE": {
       "size": 34020,
-      "sha256": "d8a6cc31abc16b6748c7a21f21611f5a1ec33f67d22ca23d7da1c19b95496bee"
+      "sha256": "d8a6cc31abc16b6748c7a21f21611f5a1ec33f67d22ca23d7da1c19b95496bee",
+      "origin": "https://registry.npmjs.org/@nirs4all/io-wasm/-/io-wasm-0.4.0.tgz"
     },
     "LICENSES/AGPL-3.0-or-later.txt": {
       "size": 34020,
-      "sha256": "d8a6cc31abc16b6748c7a21f21611f5a1ec33f67d22ca23d7da1c19b95496bee"
+      "sha256": "d8a6cc31abc16b6748c7a21f21611f5a1ec33f67d22ca23d7da1c19b95496bee",
+      "origin": "https://registry.npmjs.org/@nirs4all/io-wasm/-/io-wasm-0.4.0.tgz"
     },
     "LICENSES/Apache-2.0.txt": {
       "size": 9723,
-      "sha256": "62c7a1e35f56406896d7aa7ca52d0cc0d272ac022b5d2796e7d6905db8a3636a"
+      "sha256": "62c7a1e35f56406896d7aa7ca52d0cc0d272ac022b5d2796e7d6905db8a3636a",
+      "origin": "https://registry.npmjs.org/@nirs4all/io-wasm/-/io-wasm-0.4.0.tgz"
     },
     "LICENSES/BSD-3-Clause.txt": {
       "size": 1459,
-      "sha256": "3cf06aba3588c41c514f6946bb2d757b413ff6491647d474800f55edca75dcb4"
+      "sha256": "3cf06aba3588c41c514f6946bb2d757b413ff6491647d474800f55edca75dcb4",
+      "origin": "https://registry.npmjs.org/@nirs4all/io-wasm/-/io-wasm-0.4.0.tgz"
     },
     "LICENSES/COMMERCIAL-LICENSE.md": {
       "size": 670,
-      "sha256": "e62a66dc45d618d419706048b17a840f87d0c0c5c940eadd1cf6ea13c7eae08f"
+      "sha256": "e62a66dc45d618d419706048b17a840f87d0c0c5c940eadd1cf6ea13c7eae08f",
+      "origin": "https://registry.npmjs.org/@nirs4all/io-wasm/-/io-wasm-0.4.0.tgz"
     },
     "LICENSES/COMMERCIAL-LICENSE_FR.md": {
       "size": 759,
-      "sha256": "7d1fd841891d4cb53836a6aca2fbbf7f36ef3bca540a394a9d94633af34ea3d6"
+      "sha256": "7d1fd841891d4cb53836a6aca2fbbf7f36ef3bca540a394a9d94633af34ea3d6",
+      "origin": "https://registry.npmjs.org/@nirs4all/io-wasm/-/io-wasm-0.4.0.tgz"
     },
     "LICENSES/CeCILL-2.1.txt": {
       "size": 21778,
-      "sha256": "4ea234937bc7b0aa5247e436690d1eb9324875bc7590ecde50befd38e35190a5"
+      "sha256": "4ea234937bc7b0aa5247e436690d1eb9324875bc7590ecde50befd38e35190a5",
+      "origin": "https://registry.npmjs.org/@nirs4all/io-wasm/-/io-wasm-0.4.0.tgz"
     },
     "LICENSES/MIT.txt": {
       "size": 1078,
-      "sha256": "b05785f9f18e6716bab63424b11454513b9943a222595b70411009202fc592b5"
+      "sha256": "b05785f9f18e6716bab63424b11454513b9943a222595b70411009202fc592b5",
+      "origin": "https://registry.npmjs.org/@nirs4all/io-wasm/-/io-wasm-0.4.0.tgz"
     },
     "LICENSES/Unicode-3.0.txt": {
       "size": 1995,
-      "sha256": "f7db81051789b729fea528a63ec4c938fdcb93d9d61d97dc8cc2e9df6d47f2a1"
+      "sha256": "f7db81051789b729fea528a63ec4c938fdcb93d9d61d97dc8cc2e9df6d47f2a1",
+      "origin": "https://registry.npmjs.org/@nirs4all/io-wasm/-/io-wasm-0.4.0.tgz"
     },
     "LICENSING.md": {
       "size": 2113,
-      "sha256": "b41ad1d4b8e62c89e42704fc4c9b5bb8a2099a0ad0680d72e95efb57c5d3326c"
+      "sha256": "b41ad1d4b8e62c89e42704fc4c9b5bb8a2099a0ad0680d72e95efb57c5d3326c",
+      "origin": "https://registry.npmjs.org/@nirs4all/io-wasm/-/io-wasm-0.4.0.tgz"
     },
     "README.md": {
-      "size": 7389,
-      "sha256": "2d3c64e66e6b6d9ba2161fdf58f12627dc829ef871c718776a4ef467e604166f"
+      "size": 9605,
+      "sha256": "2285c8cebe803539518727f0ffaa7cf79da7b8db0d68f77fa7c5928d6de27c1f",
+      "origin": "https://registry.npmjs.org/@nirs4all/io-wasm/-/io-wasm-0.4.0.tgz"
     },
     "THIRD_PARTY_NOTICES.md": {
       "size": 5732,
-      "sha256": "c2f5c9061e7bc5a259a2d630330930ce9438f157e9646724824730ce516a5179"
+      "sha256": "c2f5c9061e7bc5a259a2d630330930ce9438f157e9646724824730ce516a5179",
+      "origin": "https://registry.npmjs.org/@nirs4all/io-wasm/-/io-wasm-0.4.0.tgz"
     },
     "idiomatic.d.ts": {
       "size": 2255,
-      "sha256": "76cac94b2829a64977359ea807dd1c84bef41cb60af291c14eb3eecb372ceef0"
+      "sha256": "76cac94b2829a64977359ea807dd1c84bef41cb60af291c14eb3eecb372ceef0",
+      "origin": "https://registry.npmjs.org/@nirs4all/io-wasm/-/io-wasm-0.4.0.tgz"
     },
     "idiomatic.mjs": {
       "size": 2684,
-      "sha256": "a041c2304307eccbe805cfb97868eb2640fafe2fc51da8237e0a535135d1bfa3"
+      "sha256": "a041c2304307eccbe805cfb97868eb2640fafe2fc51da8237e0a535135d1bfa3",
+      "origin": "https://registry.npmjs.org/@nirs4all/io-wasm/-/io-wasm-0.4.0.tgz"
     },
     "nirs4all-io-wasm.cdx.json": {
       "size": 34796,
-      "sha256": "163586d37a0121d8a208122fba812d65faa1421b2b2eb8e1589bb73506de08c0"
+      "sha256": "43dd5e731f7f87fdce3f7f20ad04f5d7f162a48e9943d1dc2bcc6909b2d05e77",
+      "origin": "https://registry.npmjs.org/@nirs4all/io-wasm/-/io-wasm-0.4.0.tgz"
     },
     "nirs4all_io_wasm.d.ts": {
-      "size": 6006,
-      "sha256": "330eb68f22da3e42fcbd3495cce4efcaafceb543cecfef649069f6cd2dc5decf"
+      "size": 6417,
+      "sha256": "65b2236b75322c7e2ee2e1ccb0d2303808c43593c5ab7c0ccddf1a79a69f9615",
+      "origin": "https://github.com/GBeurier/nirs4all-io/releases/download/v0.4.0/nirs4all-io-browser-web-nirs4all_io_wasm.d.ts"
     },
     "nirs4all_io_wasm.js": {
-      "size": 25905,
-      "sha256": "7dd87d55807f43b163cd017a48751cd56273b044bc731be137f1c9256dbee5f7"
+      "size": 27221,
+      "sha256": "d3388bccc2540ead86cc41c27d0a932d732293df3ff61df8a85b2ff1f83bdc8c",
+      "origin": "https://github.com/GBeurier/nirs4all-io/releases/download/v0.4.0/nirs4all-io-browser-web-nirs4all_io_wasm.js"
     },
     "nirs4all_io_wasm_bg.wasm": {
-      "size": 2672913,
-      "sha256": "dc9ca20970ff1ae35efc003254d3dda98ecb82f1dbeefcddcebfb96364aaca29"
+      "size": 2923508,
+      "sha256": "8aa49ab5482f0485fbb6434d1e30e02117bf0c02f0ca1d0382fdb4184bb8d247",
+      "origin": "https://github.com/GBeurier/nirs4all-io/releases/download/v0.4.0/nirs4all-io-browser-web-nirs4all_io_wasm_bg.wasm"
     },
     "nirs4all_io_wasm_bg.wasm.d.ts": {
-      "size": 1348,
-      "sha256": "a3d3595633d4e94fd368535fcbf68a3027a0266abbad91fd9c8cce3510829241"
+      "size": 1465,
+      "sha256": "7c02f3dc116def130fe58a76321504653d20583636924c1837ab9f31301ef7a5",
+      "origin": "https://github.com/GBeurier/nirs4all-io/releases/download/v0.4.0/nirs4all-io-browser-web-nirs4all_io_wasm_bg.wasm.d.ts"
     },
     "package.json": {
-      "size": 1580,
-      "sha256": "846e4d83f32962afb482d55410d200c638fd13c5210b0e6cad5e75c4cbbae192"
+      "size": 689,
+      "sha256": "1890c5814417080b4c0553ac5305cddab5dfba7f5a14e33b27b0781da5f011e4",
+      "origin": "https://github.com/GBeurier/nirs4all-io/releases/download/v0.4.0/nirs4all-io-browser-web-package.json"
     },
     "public-dataset.d.ts": {
       "size": 4765,
-      "sha256": "c5f53b89e2ceb21bc9aafe0d6ed8bd2f037eda58f1a36997ca895ec638c181a8"
+      "sha256": "c5f53b89e2ceb21bc9aafe0d6ed8bd2f037eda58f1a36997ca895ec638c181a8",
+      "origin": "https://registry.npmjs.org/@nirs4all/io-wasm/-/io-wasm-0.4.0.tgz"
     },
     "public-dataset.mjs": {
       "size": 31123,
-      "sha256": "ab29fc57e4e78e3c6b49bd3aae026d3f310750c974803b7fa00a44906f621981"
+      "sha256": "ab29fc57e4e78e3c6b49bd3aae026d3f310750c974803b7fa00a44906f621981",
+      "origin": "https://registry.npmjs.org/@nirs4all/io-wasm/-/io-wasm-0.4.0.tgz"
     },
     "types/nirs4all-io.d.ts": {
       "size": 12078,
-      "sha256": "6d6f5a8c0f445e740c15f81e0c00298bfaa9915eba05a1a53b4a1b2bc35c91f5"
+      "sha256": "6d6f5a8c0f445e740c15f81e0c00298bfaa9915eba05a1a53b4a1b2bc35c91f5",
+      "origin": "https://registry.npmjs.org/@nirs4all/io-wasm/-/io-wasm-0.4.0.tgz"
     },
     "numeric-wire.mjs": {
       "size": 1949,
-      "sha256": "82e35e14f51aa49f6ad2da382e26d080e7b4ec84b257b6cf77da52b5410d618b"
+      "sha256": "82e35e14f51aa49f6ad2da382e26d080e7b4ec84b257b6cf77da52b5410d618b",
+      "origin": "https://registry.npmjs.org/@nirs4all/io-wasm/-/io-wasm-0.4.0.tgz"
     },
     "numeric-wire.d.ts": {
       "size": 744,
-      "sha256": "48a26a8d6754a59e3d074c3c52351970e3f5725f3991899913bf61810229c0b0"
+      "sha256": "48a26a8d6754a59e3d074c3c52351970e3f5725f3991899913bf61810229c0b0",
+      "origin": "https://registry.npmjs.org/@nirs4all/io-wasm/-/io-wasm-0.4.0.tgz"
+    },
+    "numeric-wire.d.mts": {
+      "size": 744,
+      "sha256": "48a26a8d6754a59e3d074c3c52351970e3f5725f3991899913bf61810229c0b0",
+      "origin": "https://registry.npmjs.org/@nirs4all/io-wasm/-/io-wasm-0.4.0.tgz",
+      "owner_path": "numeric-wire.d.ts"
     }
   }
 }
