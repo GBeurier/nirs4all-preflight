@@ -47,6 +47,14 @@ describe("native dataset import → shared builder → preflight", () => {
     expect(input.samples).toHaveLength(2);
   });
 
+  it("imports CSVs with mixed-case NaN tokens in spectra and references", () => {
+    const csv = file("combined.csv", "sample_id;1000;1100;1200;protein\ns1;0.1;NAN;0.3;11.1\ns2;0.4;0.5;0.6;nAn\ns3;0.7;0.8;0.9;13.2");
+    const { input } = importFiles([csv], csv.name, io, formats);
+    expect(input.sources[0]?.x[0]).toEqual([expect.closeTo(.1), null, expect.closeTo(.3)]);
+    expect(input.samples).toHaveLength(3);
+    expect(input.targets[0]?.values).toHaveLength(2);
+  });
+
   it("applies shared builder column edits through IO", () => {
     const draft = prepareDataset([file("combined.csv", "sample_id;1000;1100;1200;protein\ns1;0.1;0.2;0.3;11\ns2;0.4;0.5;0.6;12")], io, formats);
     const sources = draft.sources.map((s) => ({ ...s, columns: s.columns.map((c) => c.name === "protein" ? { ...c, assignedRole: "metadata" as const } : c) }));
