@@ -47,3 +47,24 @@ oocyst validation spectrum. The evidence is row matching against the authors' MD
 Until these copies are fixed, consumers must not use their test split as a hold-out.
 The original archive is guestbook-gated: anyone can download it after declaring
 name, email, institution and intended use. The raw archive is never committed.
+
+## IO DatasetSpec adoption
+
+**Status: deferred demo integration.** The local demo candidate `24a3584`
+reopened the original six-file DatasetSpec and retained it alongside the
+diagnostic variant. The latter preserves missing measurements and suppresses
+aggregation for diagnostic reads. The current demo adapter is
+[`demo/src/dataset-io.ts`](../../../demo/src/dataset-io.ts).
+
+Adopt the released IO/Formats browser pair and verify the same saved
+declaration in a fresh session with relocated files. Confirm the original can
+be exported verbatim and the diagnostic copy retains its actual settings.
+Compare identity, partitions, units, missing-cell validity and diagnostic
+provenance with the owner response. Use the same portable declaration when
+qualifying Domains' assembled-v3 reader.
+
+The [preprocessing debt entry](characterization-preprocessing.md) also tracks
+the group-preserving explorer subset. Move population selection to the
+Preflight engine over IO identities. Verify deterministic selection and keep
+all repetitions together. Record the selected population, denominator and
+distinction from the full diagnostic report.
