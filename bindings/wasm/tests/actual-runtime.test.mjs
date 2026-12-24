@@ -641,6 +641,6 @@ test('WASM Methods regression scores publish an out-of-range R² scaled',()=>{
   assert.equal(huge.r2,-0.5);
   assert.equal(huge.r2Exponent,1025);
   const constant=methods.statsRegressionScores(new Float64Array([2,2]),new Float64Array([1,3]));
-  assert.ok(Number.isNaN(constant.r2));
+  assert.equal(constant.r2,0);
   assert.equal(constant.r2Exponent,0);
 });

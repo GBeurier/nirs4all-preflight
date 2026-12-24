@@ -31,7 +31,7 @@ input.options.validation_probe = { estimators: ['pls'] };
 /** The real Methods refusal message of an input outside the domain. */
 const refusal = (() => {
   try {
-    methods.statsRegressionScores(Float64Array.from([1, 2 ** 300]), Float64Array.from([1, 2]));
+    methods.statsGroupMeans({ data: Float64Array.from([1, 2 ** 300]), rows: 2, cols: 1 }, [0, 0], 1);
   } catch (error) {
     assert.ok(error instanceof methods.N4mError);
     return error.message;
@@ -45,19 +45,18 @@ const probe = behaviour => {
   return { status: rmse.status, reason: rmse.reason_code, detail: rmse.parameters.provider_error_detail, domain: rmse.parameters.numerical_domain };
 };
 
-test('a Methods domain refusal in the selection-metrics callback stays NUMERICAL_DOMAIN_EXCEEDED', () => {
+test('a Methods refusal in the selection-metrics callback keeps its reason', () => {
   const r = probe(metrics => {
     try {
-      metrics('rmse', JSON.stringify({ y_true: [1, 2 ** 300], y_pred: [1, 2] }));
+      metrics('rmse', '{"y_true":[1,1e999],"y_pred":[1,2]}'); // 1e999 parses to Infinity
     } catch (error) {
       throw new Error(`selection metric callback failed: ${error.message}`);
     }
-    throw new Error('the metrics callback accepted an input outside the domain');
+    throw new Error('the metrics callback accepted an infinite target');
   });
-  assert.equal(r.status, 'unsupported');
-  assert.equal(r.reason, 'NUMERICAL_DOMAIN_EXCEEDED');
-  assert.equal(r.detail, `selection metric callback failed: ${refusal}`);
-  assert.match(r.domain, /2\^-256, 2\^256/);
+  assert.equal(r.status, 'error');
+  assert.equal(r.reason, 'METHODS_INVALID_ARGUMENT');
+  assert.match(r.detail, /^selection metric callback failed: /);
 });
 
 test('a Methods domain refusal reported by a DAG controller stays NUMERICAL_DOMAIN_EXCEEDED', () => {

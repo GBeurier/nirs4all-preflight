@@ -1,6 +1,6 @@
 # nirs4all-preflight
 
-Exploratory alpha of the NIRS dataset qualification engine. A thin Python facade calls one Rust core; numerical diagnostics come from the public nirs4all-methods C ABI. Platform wheels contain the Rust C ABI and depend on a published `nirs4all-methods` wheel of the tested 1.5 series (`>=1.5.0,<1.6`) for its native Methods C ABI. They do not require the full Python nirs4all or scikit-learn installation.
+Exploratory alpha of the NIRS dataset qualification engine. A thin Python facade calls one Rust core; numerical diagnostics come from the public nirs4all-methods C ABI. Platform wheels contain the Rust C ABI and depend on a published `nirs4all-methods` wheel of the tested 1.11 series (`>=1.11,<1.12`) for its native Methods C ABI. They do not require the full Python nirs4all or scikit-learn installation.
 
 ```python
 import json
