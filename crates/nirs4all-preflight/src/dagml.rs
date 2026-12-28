@@ -3,10 +3,11 @@
 //! The whole nested loop runs in `dag_ml_core::execute_nested_selection`:
 //! grouped outer and inner folds, inner FIT_CV of every candidate, selection
 //! from inner OOF, selected FIT_CV on each outer training pool and the outer
-//! OOF. Methods PLS/PCR execute through DAG-ML controllers: the native role
-//! controllers on CPU, the JavaScript `N4mWasmRegressionController` in the
-//! browser. This module only translates rows, identities and results; the
-//! request translation is shared by both hosts.
+//! OOF. Methods PLS/PCR execute through the controllers of nirs4all Core: the
+//! native role controllers on CPU, the JavaScript
+//! `N4mWasmRegressionController` in the browser. This module only translates
+//! rows, identities and results; the request translation is shared by both
+//! hosts.
 use crate::*;
 pub use dag_ml_core::NestedSelectionOutcome;
 use dag_ml_core::{
@@ -342,7 +343,7 @@ mod native {
     use std::path::Path;
     use std::sync::atomic::{AtomicU64, Ordering};
 
-    /// CPU validation provider: DAG-ML with its native Methods role controllers;
+    /// CPU validation provider: DAG-ML with the native Methods role controllers of Core;
     /// selection metrics come from Methods `n4m_stats_regression_scores`.
     pub struct DagMlValidationProvider {
         runtime: MethodsRuntime,

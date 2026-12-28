@@ -3,6 +3,19 @@
 ## Unreleased
 
 - Python and native probes use Methods 1.11 (ABI 2.32), Core 0.11 and DAG-ML 0.13. Direct Methods scores return R² of zero for imperfect fits on constant targets. The grouped probe still refuses constant targets.
+Requires Methods 1.11, DAG-ML 0.13 and nirs4all Core 0.11. The next version is
+0.4.0, because some results change.
+
+### Changed
+- The local outlier factor follows the published definition of Methods 1.11: all
+  the spectra at the k-distance are neighbours. Values can change when distances
+  are equal. Identical spectra get 1. They gave no value before.
+- The validation probe takes the Methods controllers from nirs4all Core (Rust and
+  npm package `nirs4all`), because DAG-ML 0.13 has none. The browser test keeps
+  its scikit-learn reference values.
+- Ranges: `nirs4all-methods>=1.11,<1.12`, `@nirs4all/methods` `~1.11.0`,
+  `dag-ml-core` 0.13, `dag-ml-wasm` `^0.13.0`, `nirs4all` 0.11. The demo uses
+  Formats 0.5 and UI 0.4.
 
 ## 0.3.0 — 2026-11-19
 

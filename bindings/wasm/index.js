@@ -45,7 +45,7 @@ const dagFailure = (error, cause) => Object.assign(new Error('DAG_ML_WASM_NESTED
 async function loadDagMl(options) {
   try {
     const dagMl = await import('dag-ml-wasm');
-    const { N4mWasmRegressionController } = await import('dag-ml-wasm/n4m-controller');
+    const { N4mWasmRegressionController } = await import('nirs4all/methods/n4m-controller');
     await dagMl.default(options.dagMlWasmModule ? { module_or_path: options.dagMlWasmModule } : undefined);
     return { dagMl, N4mWasmRegressionController, version: dagMl.dag_ml_version() };
   } catch (error) {
