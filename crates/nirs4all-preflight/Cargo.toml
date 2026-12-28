@@ -11,9 +11,8 @@ description = "NIRS dataset qualification engine"
 nirs4all-preflight-core = { path = "../nirs4all-preflight-core", version = "=0.3.0" }
 serde_json = "1"
 sha2 = "0.10"
-# Nested grouped selection (`nested_selection`) is first published in 0.3.42.
-dag-ml-core = { version = "0.5", default-features = false }
+dag-ml-core = { version = "0.13", default-features = false }
 
 [target.'cfg(not(target_arch = "wasm32"))'.dependencies]
 libloading = "0.8"
-dag-ml-core = { version = "0.5", default-features = false, features = ["methods-optimizer"] }
+nirs4all = "0.11"

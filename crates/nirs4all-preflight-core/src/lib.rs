@@ -2773,8 +2773,7 @@ pub struct RegressionScoresRequest {
 pub struct RegressionScores {
     pub rmse: f64,
     pub mae: f64,
-    /// R² significand: R² = r2 * 2^r2_exponent; `None` (undefined) when the
-    /// target is constant.
+    /// R² significand: R² = r2 * 2^r2_exponent.
     pub r2: Option<f64>,
     /// 0 whenever R² is a double; otherwise R² = -SSE/SST is scaled
     /// (Methods `n4m_stats_regression_scores`).

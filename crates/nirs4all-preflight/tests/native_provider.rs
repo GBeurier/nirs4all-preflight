@@ -1240,22 +1240,22 @@ fn regression_scores_publish_an_out_of_range_r2_scaled() {
         .unwrap();
     assert_eq!(s.rmse, 2f64.powi(256));
     assert_eq!((s.r2, s.r2_exponent), (Some(-0.5), 1025));
-    // Constant target: undefined, distinct from the scaled case.
+    // Methods gives zero for an imperfect fit on a constant target. The probe refuses constant targets before fitting.
     let c = provider
         .regression_scores(&RegressionScoresRequest {
             y_true: vec![2.0, 2.0],
             y_pred: vec![1.0, 3.0],
         })
         .unwrap();
-    assert_eq!((c.r2, c.r2_exponent), (None, 0));
-    // Outside the domain: explicit refusal with the shared reason.
-    let e = provider
+    assert_eq!((c.r2, c.r2_exponent), (Some(0.0), 0));
+    // Methods now accepts this range. SSE is twice SST.
+    let wide = provider
         .regression_scores(&RegressionScoresRequest {
             y_true: vec![1.0, 2f64.powi(33)],
             y_pred: vec![1.0, 1.0],
         })
-        .unwrap_err();
-    assert_eq!(e.reason, NUMERICAL_DOMAIN_EXCEEDED);
+        .unwrap();
+    assert_eq!(wide.r2, Some(-1.0));
 }
 
 /// Review final1 P0: twelve distinct physical objects, four per individual,

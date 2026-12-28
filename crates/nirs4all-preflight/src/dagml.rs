@@ -329,12 +329,14 @@ pub fn probe_result(
 mod native {
     use super::*;
     use dag_ml_core::{
-        derive_host_controller_registry, execute_nested_selection_with_metrics,
+        derive_host_controller_registry, execute_nested_selection_with_metrics, ControllerId,
+        DataBinding, DataMaterializationRequest, DataViewRequest, HandleKind, HandleRef,
+        NestedSelectionMetrics, NumericMatrix, NumericView, NumericViewData, NumericViewRequest,
+        RegressionMetricKind, RuntimeControllerRegistry, RuntimeDataProvider, TrainingDataIdentity,
+    };
+    use nirs4all::methods::{
         methods_estimator_host_controller_specs, register_methods_estimator_controllers,
-        ControllerId, DataBinding, DataMaterializationRequest, DataViewRequest, HandleKind,
-        HandleRef, MethodsPlsData, MethodsPlsDataRequest, MethodsPlsDataset, MethodsPlsMatrix,
-        MethodsRuntime, NestedSelectionMetrics, RegressionMetricKind, RuntimeControllerRegistry,
-        RuntimeDataProvider, TrainingDataIdentity,
+        MethodsRuntime,
     };
     use std::cell::RefCell;
     use std::path::Path;
@@ -387,7 +389,7 @@ mod native {
     }
 
     impl DagMlValidationProvider {
-        /// Configure DAG-ML's Methods runtime from an absolute libn4m path.
+        /// Configure Core's Methods runtime from an absolute libn4m path.
         pub fn load(library: impl AsRef<Path>) -> Result<Self, ProviderError> {
             let library = std::fs::canonicalize(library).map_err(|e| {
                 ProviderError::unsupported("METHODS_LIBRARY_LOAD_FAILED").with_detail(e.to_string())
@@ -417,7 +419,7 @@ mod native {
             })
         }
 
-        fn dataset(&self, ids: &[SampleId]) -> dag_ml_core::Result<MethodsPlsDataset> {
+        fn dataset(&self, ids: &[SampleId]) -> dag_ml_core::Result<NumericView> {
             let rows = ids
                 .iter()
                 .map(|id| {
@@ -426,15 +428,15 @@ mod native {
                     })
                 })
                 .collect::<dag_ml_core::Result<Vec<_>>>()?;
-            Ok(MethodsPlsDataset {
+            Ok(NumericView {
                 y_validity_masks: None,
                 sample_ids: ids.to_vec(),
-                x: MethodsPlsMatrix {
+                x: NumericMatrix {
                     values: rows.iter().flat_map(|(x, _)| x.iter().copied()).collect(),
                     rows: rows.len(),
                     cols: rows.first().map_or(0, |(x, _)| x.len()),
                 },
-                y: Some(MethodsPlsMatrix {
+                y: Some(NumericMatrix {
                     values: rows.iter().map(|(_, y)| *y).collect(),
                     rows: rows.len(),
                     cols: 1,
@@ -474,20 +476,20 @@ mod native {
             Ok(Some(identity))
         }
 
-        fn methods_pls_capability(&self) -> dag_ml_core::Result<()> {
+        fn numeric_view_capability(&self) -> dag_ml_core::Result<()> {
             Ok(())
         }
 
-        fn methods_pls_data(
+        fn numeric_view(
             &self,
-            request: &MethodsPlsDataRequest,
-        ) -> dag_ml_core::Result<MethodsPlsData> {
+            request: &NumericViewRequest,
+        ) -> dag_ml_core::Result<NumericViewData> {
             let fit = request.fit_view.sample_ids.as_deref().ok_or_else(|| {
                 dag_ml_core::DagMlError::RuntimeValidation(
                     "fit view lacks sample identities".into(),
                 )
             })?;
-            Ok(MethodsPlsData {
+            Ok(NumericViewData {
                 fit: self.dataset(fit)?,
                 prediction: request
                     .prediction_view

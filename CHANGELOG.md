@@ -2,6 +2,8 @@
 
 ## Unreleased
 
+- Python and native probes use Methods 1.11 (ABI 2.32), Core 0.11 and DAG-ML 0.13. Direct Methods scores return R² of zero for imperfect fits on constant targets. The grouped probe still refuses constant targets.
+
 ## 0.3.0 — 2026-11-19
 
 Numeric compatibility-breaking release (engine, crates, npm binding and Python

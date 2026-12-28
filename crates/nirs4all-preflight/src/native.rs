@@ -317,8 +317,8 @@ impl NativeMethodsProvider {
             let compat = *library
                 .get::<unsafe extern "C" fn(u32, u32) -> i32>(b"n4m_check_abi_compatibility\0")
                 .map_err(err)?;
-            if compat(2, 20) != 0 {
-                return Err(ProviderError::unsupported("METHODS_ABI_2_20_REQUIRED"));
+            if compat(2, 32) != 0 {
+                return Err(ProviderError::unsupported("METHODS_ABI_2_32_REQUIRED"));
             }
             let create = *library
                 .get::<Create>(b"n4m_context_create\0")
@@ -541,7 +541,7 @@ impl MethodsProvider for NativeMethodsProvider {
                 capability_id: (*id).into(),
                 available: true,
                 qualified: false,
-                reason: Some(format!("Methods {} ABI 2.20; alpha protocol", self.version)),
+                reason: Some(format!("Methods {} ABI 2.32; alpha protocol", self.version)),
             })
             .collect()
     }
