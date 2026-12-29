@@ -333,8 +333,8 @@ export async function createQualificationRuntime(options = {}) {
         const operators = Object.fromEntries(nestedRequest.graph.nodes.map(node => [node.id, { type: node.operator.type }]));
         const controller = new dag.N4mWasmRegressionController({
           methods, operators,
-          resolveFeatures: ({ view }) => ({ sampleIds: [...view.sample_ids], matrix: pick(view.sample_ids, i => rows.x[i]) }),
-          resolveTargets: ({ sampleIds }) => ({ sampleIds: [...sampleIds], matrix: pick(sampleIds, i => [rows.y[i]]) }),
+          resolve_features: ({ view }) => ({ sample_ids: [...view.sample_ids], matrix: pick(view.sample_ids, i => rows.x[i]) }),
+          resolve_targets: ({ sample_ids }) => ({ sample_ids: [...sample_ids], matrix: pick(sample_ids, i => [rows.y[i]]) }),
         });
         try {
           let outcome, cause;

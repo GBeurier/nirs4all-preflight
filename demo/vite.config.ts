@@ -9,7 +9,7 @@ export default defineConfig({
   plugins: [react(), browserWasm()],
   worker: { format: "es" },
   // Keep package-relative WASM URLs intact in development as well as production.
-  optimizeDeps: { exclude: ["@nirs4all/preflight", "@nirs4all/methods", "dag-ml-wasm", "dag-ml-wasm/n4m-controller"] },
+  optimizeDeps: { exclude: ["@nirs4all/preflight", "@nirs4all/methods", "dag-ml-wasm", "nirs4all/methods/n4m-controller"] },
   server: { fs: { allow: [fileURLToPath(new URL("..", import.meta.url))] } },
   build: { target: "es2022", sourcemap: true, ...(process.env.PREFLIGHT_PROFILE === "1" ? { rollupOptions: { input: { main: fileURLToPath(new URL("./index.html", import.meta.url)), profile: fileURLToPath(new URL("./profile.html", import.meta.url)) } } } : {}) },
 });

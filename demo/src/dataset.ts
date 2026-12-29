@@ -30,7 +30,7 @@ function sampleMetadata(rows: { sampleId: string; block: IoBlock; row: number }[
   const columns: InputMetadata["columns"] = [];
   const values: InputMetadata["values"] = {};
   for (const name of names) {
-    const perSample = new Map<string, string | number | boolean>();
+    const perSample = new Map<string, string | number | bigint | boolean>();
     let consistent = true;
     for (const { sampleId, block, row } of rows) {
       const value = block.metadata?.columns.find((c) => plain(c.name) === name)?.values[row];

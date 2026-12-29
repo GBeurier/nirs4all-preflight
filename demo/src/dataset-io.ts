@@ -116,7 +116,7 @@ export function prepareDataset(files: NamedFile[], io: IoRuntime, formats: Forma
           : ycol >= 0 ? (block?.y?.columns[ycol]?.block.validity[0] ? block.y.data[ycol] : undefined) : undefined;
         const rawValue = metadata ?? (cell === undefined || Number.isNaN(cell) ? null : cell);
         const categories = block?.y_categorical?.[name]?.categories;
-        const value = categories && typeof rawValue === "number" ? categories[rawValue] ?? null : typeof rawValue === "boolean" ? String(rawValue) : rawValue;
+        const value = categories && typeof rawValue === "number" ? categories[rawValue] ?? null : typeof rawValue === "boolean" || typeof rawValue === "bigint" ? String(rawValue) : rawValue;
         return { id: `${s.id}:${i}`, name, assignedRole, manual: true, detectedType: typeof value === "number" ? "float" as const : typeof value === "string" ? "text" as const : "unknown" as const, previewValue: value };
       }),
     };

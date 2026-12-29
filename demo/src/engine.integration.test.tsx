@@ -114,7 +114,7 @@ const io: IoRuntime = ioOwner;
     expect(report.metrics.some((m) => m.metric_id === "association.metadata_target" && m.status === "computed")).toBe(true);
   });
 
-  it("never reads a missing reference or an unevaluated event count as an all-clear", () => {
+  it("never reads a missing reference or jumps among equal differences as an all-clear", () => {
     const n = 12;
     const rows = Array.from({ length: n }, (_, r) => Array.from({ length: 4 }, (_, b) => (0.5 + 0.1 * b + 0.01 * ((r * 7 + b * 3) % 11)).toFixed(4)).join(";"));
     const encode = (name: string, text: string) => ({ name, bytes: new TextEncoder().encode(text) });
@@ -130,10 +130,10 @@ const io: IoRuntime = ioOwner;
     // T²/Q ranks by the dataset's own p95 (about 5% exceed it by construction): never a control point
     expect(checks.some((c) => c.id === "atypical")).toBe(false);
     const events = checks.find((c) => c.id === "events");
-    // most rows share the same first difference, so the population spread of jumps is zero:
-    // the jump order is undefined and its count stays unevaluated, never zero
+    // most rows share the same first difference: the nine rows and bands where the remainder
+    // wraps (0.13 becomes 0.02) are jumps, although the population spread is zero
     expect(events?.status).not.toBe("ok");
-    expect(events?.detail).toMatch(/^0 isolated spikes and — jumps/);
+    expect(events?.detail).toMatch(/^0 isolated spikes and 9 jumps/);
   });
 
   it("measures technical repeatability once the repetition column is declared", () => {

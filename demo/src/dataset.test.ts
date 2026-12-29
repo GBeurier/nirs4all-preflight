@@ -144,6 +144,17 @@ describe("native dataset import → shared builder → preflight", () => {
     expect(input.targets.map((t) => t.target_id)).toEqual(["protein"]);
   });
 
+  it("keeps large integer metadata exact in the preview and JSON input", () => {
+    const batches = ["9007199254740992", "9007199254740993", "9007199254740992"];
+    const draft = prepareDataset([
+      file("Xtrain.csv", "1000;1100;1200\n0.1;0.2;0.3\n0.4;0.5;0.6\n0.7;0.8;0.9"),
+      file("Mtrain.csv", ["batch", ...batches].join("\n")),
+    ], io, formats);
+    expect(draft.sources.flatMap(s => s.columns).find(c => c.name === "batch")?.previewValue).toBe(batches[0]);
+    const input = assembleDraft(draft, buildExportConfig("test", draft.sources), draft.sources, io);
+    expect(input.samples.map(s => input.metadata?.values[s.sample_id]?.batch)).toEqual(batches);
+  });
+
   it("does not take a shared metadata ID (one per source dataset) as the sample identity", () => {
     const { input } = importFiles([
       file("Xtrain.csv", "1000;1100;1200\n0.1;0.2;0.3\n0.4;0.5;0.6\n0.7;0.8;0.9\n0.2;0.3;0.4"),

@@ -766,7 +766,7 @@ pub(super) fn analyze(
             Protocol {
                 family: "local_density",
                 method: "diagnostics.local_density",
-                version: "euclidean-fixed-k-lof.v1",
+                version: "euclidean-k-distance-lof.v2",
                 signals: &["lof"],
                 globals: &[],
                 bands: &[],
