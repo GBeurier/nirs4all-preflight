@@ -75,7 +75,7 @@ impl MethodsProvider for Scripted {
             n_target_values: 2,
             log10_distinct_permutations: self.log10_distinct,
             p_value: (r.n_permutations > 0)
-                .then(|| (1.0 + b as f64) / (1.0 + r.n_permutations as f64)),
+                .then_some((1.0 + b as f64) / (1.0 + r.n_permutations as f64)),
             n_at_least_observed: if r.n_permutations > 0 { b } else { 0 },
             n_permutations_executed: r.n_permutations,
             backend_version: "scripted".into(),

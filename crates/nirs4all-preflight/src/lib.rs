@@ -901,12 +901,7 @@ fn analyze_source(
                         ));
                     }
                 }
-                let deff = if sum2 > 0.0 {
-                    Some(sum * sum / sum2)
-                } else {
-                    None
-                };
-                let mut dm = if let Some(v) = deff.filter(|v| v.is_finite()) {
+                let mut dm = if let Some(v) = effective_dimension(sum, sum2) {
                     Metric::computed(
                         "structure.effective_dimension",
                         json!(v),
@@ -1157,6 +1152,22 @@ fn insert_resolution(metric: &mut Metric, result: &PcaDiagnostics) {
     );
 }
 
+fn fraction(a: usize, b: usize) -> Option<f64> {
+    if b == 0 {
+        None
+    } else {
+        Some(a as f64 / b as f64)
+    }
+}
+
+fn effective_dimension(sum: f64, sum2: f64) -> Option<f64> {
+    if sum2 > 0.0 {
+        Some(sum * sum / sum2).filter(|v| v.is_finite())
+    } else {
+        None
+    }
+}
+
 /// Eigenvalue shares of the full spectrum and the full-moment effective dimension.
 fn pca_structure(result: &PcaDiagnostics) -> serde_json::Value {
     let [sum, sum2] = result.full_moments;
@@ -1166,7 +1177,7 @@ fn pca_structure(result: &PcaDiagnostics) -> serde_json::Value {
         "first_component_share": shares.first(),
         "retained_share": shares.iter().sum::<f64>(),
         "n_resolved_components": result.unresolved.iter().filter(|u| !**u).count(),
-        "effective_dimension": (sum2 > 0.0).then(|| sum * sum / sum2).filter(|v| v.is_finite()),
+        "effective_dimension": effective_dimension(sum, sum2),
     })
 }
 
@@ -1781,10 +1792,8 @@ fn analyze_snv(
         .insert("backend_version".into(), json!(result.backend_version));
     insert_resolution(&mut eigen, &raw);
     report.metrics.push(eigen);
-    let mut dimension = match (sum2 > 0.0).then(|| moment_sum * moment_sum / sum2) {
-        Some(v) if v.is_finite() => {
-            Metric::computed("structure.snv_effective_dimension", json!(v), src, None)
-        }
+    let mut dimension = match effective_dimension(moment_sum, sum2) {
+        Some(v) => Metric::computed("structure.snv_effective_dimension", json!(v), src, None),
         _ => Metric::unavailable(
             "structure.snv_effective_dimension",
             Availability::Undefined,
@@ -2805,7 +2814,6 @@ fn analyze_quasi_duplicates(
     if let Some(v) = &snv_backend {
         parameters.insert("snv_backend_version".into(), json!(v));
     }
-    let fraction = |a: usize, b: usize| (b > 0).then(|| a as f64 / b as f64);
     let mut within_outcome: PairsOutcome = Ok(Vec::new());
     for (slot, tally) in [(0, within), (1, cross)] {
         let id = if slot == 0 { WITHIN } else { CROSS };
@@ -3040,7 +3048,6 @@ fn analyze_reference_conflicts(
             .map(|&r| source.sample_ids[r].as_str())
             .filter(|s| refs.by_sample.contains_key(s))
             .collect();
-        let fraction = |a: usize, b: usize| (b > 0).then(|| a as f64 / b as f64);
         let mut m = Metric::computed(
             population.metric_id,
             json!({
@@ -3195,7 +3202,6 @@ fn analyze_within_physical_conflicts(
                 }
             }
         }
-        let fraction = |a: usize, b: usize| (b > 0).then(|| a as f64 / b as f64);
         let in_shared: usize = by_physical.values().map(BTreeSet::len).sum();
         let mut m = Metric::computed(
             ID,
