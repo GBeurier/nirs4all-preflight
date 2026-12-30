@@ -601,6 +601,8 @@ dependencies = [
 [[package]]
 name = "dag-ml"
 version = "0.13.0"
+source = "registry+https://github.com/rust-lang/crates.io-index"
+checksum = "e6d2e985f84334502cc414036e8252c5314f62d6949a796ca47cbb311aefd5fd"
 dependencies = [
  "dag-ml-core",
 ]
@@ -608,6 +610,8 @@ dependencies = [
 [[package]]
 name = "dag-ml-core"
 version = "0.13.0"
+source = "registry+https://github.com/rust-lang/crates.io-index"
+checksum = "38de95d472205990d4c34dac20f9c98c2dd23baed45096dc36568aa0e475a9b0"
 dependencies = [
  "base64",
  "indexmap",
@@ -624,6 +628,8 @@ dependencies = [
 [[package]]
 name = "dag-ml-data"
 version = "0.4.0"
+source = "registry+https://github.com/rust-lang/crates.io-index"
+checksum = "163c6e24b6105ddd1dde1c371b4537fea05be48e4b3e57c2fd65e5addbf1753a"
 dependencies = [
  "dag-ml-data-core",
 ]
@@ -631,6 +637,8 @@ dependencies = [
 [[package]]
 name = "dag-ml-data-core"
 version = "0.4.0"
+source = "registry+https://github.com/rust-lang/crates.io-index"
+checksum = "71bd3947814b938a02fe85af2942b88c80980207dfd76a3262945034bc599323"
 dependencies = [
  "serde",
  "serde_json",
@@ -641,6 +649,8 @@ dependencies = [
 [[package]]
 name = "dag-ml-data-provider"
 version = "0.4.0"
+source = "registry+https://github.com/rust-lang/crates.io-index"
+checksum = "d781c10a549297555f65ac9f44f2bdc024879aa99ca869377ab677dab6d7ca4d"
 dependencies = [
  "dag-ml-data-core",
  "serde",
@@ -650,6 +660,8 @@ dependencies = [
 [[package]]
 name = "dag-ml-results"
 version = "0.13.0"
+source = "registry+https://github.com/rust-lang/crates.io-index"
+checksum = "dd1e34fb221be460bab5017dc05042863167e1aa7b1b04067a21116c86a4bff4"
 dependencies = [
  "arrow-array",
  "arrow-schema",
@@ -1233,6 +1245,8 @@ checksum = "743fb55ba31b18fb1ecef6bdc9aa2743314978ac084044301a7eee33fb99a20d"
 [[package]]
 name = "n4m"
 version = "0.8.0"
+source = "registry+https://github.com/rust-lang/crates.io-index"
+checksum = "8fda8f8ed7cdc7537d1cc03291eca1a7b38c12862921b25b985a2c0144b6f964"
 dependencies = [
  "cc",
  "libloading",
@@ -1256,6 +1270,8 @@ dependencies = [
 [[package]]
 name = "nirs4all"
 version = "0.11.0"
+source = "registry+https://github.com/rust-lang/crates.io-index"
+checksum = "970cc86a72532038bbf3d07d7673e009b289e2d0d587bf1b9774665a0d433aa1"
 dependencies = [
  "base64",
  "crc32fast",
@@ -1285,6 +1301,8 @@ dependencies = [
 [[package]]
 name = "nirs4all-formats"
 version = "0.6.0"
+source = "registry+https://github.com/rust-lang/crates.io-index"
+checksum = "cce8b70f7c0124289bd284ce3a8e263732bf24d08711d93df183144d4716b677"
 dependencies = [
  "calamine",
  "cfb",
@@ -1301,6 +1319,8 @@ dependencies = [
 [[package]]
 name = "nirs4all-formats-core"
 version = "0.6.0"
+source = "registry+https://github.com/rust-lang/crates.io-index"
+checksum = "6d147d25d07dfea301405e78ba9b403ffdd9f9e25cd7a899ed42f19bfbc7dabd"
 dependencies = [
  "serde",
  "serde_json",
@@ -1311,6 +1331,8 @@ dependencies = [
 [[package]]
 name = "nirs4all-hdf5-reader"
 version = "0.9.3-nirs4all.2"
+source = "registry+https://github.com/rust-lang/crates.io-index"
+checksum = "21f56011f29ea2220ce437eca23f038f6750556c471b7c0af171918c781a6260"
 dependencies = [
  "flate2",
  "hdf5-core",
@@ -1326,6 +1348,8 @@ dependencies = [
 [[package]]
 name = "nirs4all-io"
 version = "0.8.0"
+source = "registry+https://github.com/rust-lang/crates.io-index"
+checksum = "df271f46ffd8f792a1338df3295409c6a6eda6a81d252a20c9326e5837132847"
 dependencies = [
  "arrow-array",
  "arrow-schema",
@@ -1353,6 +1377,8 @@ dependencies = [
 [[package]]
 name = "nirs4all-io-core"
 version = "0.8.0"
+source = "registry+https://github.com/rust-lang/crates.io-index"
+checksum = "867f0888a225fe0e013da023466173435face3fe328810b3cd249e1fafe89871"
 dependencies = [
  "csv",
  "indexmap",
@@ -1369,6 +1395,8 @@ dependencies = [
 [[package]]
 name = "nirs4all-io-dagml"
 version = "0.8.0"
+source = "registry+https://github.com/rust-lang/crates.io-index"
+checksum = "ff504275c20fd6beae8bc22c21de12e416ea890b79d3951dccab05551e8b250a"
 dependencies = [
  "anyhow",
  "clap",
@@ -1382,7 +1410,7 @@ dependencies = [
 
 [[package]]
 name = "nirs4all-preflight"
-version = "0.3.0"
+version = "0.4.0"
 dependencies = [
  "dag-ml-core",
  "libloading",
@@ -1394,7 +1422,7 @@ dependencies = [
 
 [[package]]
 name = "nirs4all-preflight-capi"
-version = "0.3.0"
+version = "0.4.0"
 dependencies = [
  "nirs4all-preflight",
  "serde_json",
@@ -1402,7 +1430,7 @@ dependencies = [
 
 [[package]]
 name = "nirs4all-preflight-cli"
-version = "0.3.0"
+version = "0.4.0"
 dependencies = [
  "nirs4all-preflight",
  "serde_json",
@@ -1410,7 +1438,7 @@ dependencies = [
 
 [[package]]
 name = "nirs4all-preflight-core"
-version = "0.3.0"
+version = "0.4.0"
 dependencies = [
  "serde",
  "serde_json",

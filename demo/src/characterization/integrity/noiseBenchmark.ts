@@ -47,10 +47,10 @@ export interface NoiseBenchmark {
 }
 
 export const NOISE_BENCHMARK: NoiseBenchmark = {
-  "generated": "2026-11-20",
+  "generated": "2026-12-30",
   "estimator": "intrinsic.noise.signal_noise_db (per spectrum, 20·log10(mean|x| / σ), σ = MAD of second differences × 1.4826/√6), development partition",
-  "engine": "0.3.0",
-  "methods": "1.5.0",
+  "engine": "0.4.0",
+  "methods": "1.11.0",
   "rows": [
     {
       "id": "beer",
