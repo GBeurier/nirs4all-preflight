@@ -1,10 +1,8 @@
 # Changelog
 
-## Unreleased
+## 0.4.0
 
 - Python and native probes use Methods 1.11 (ABI 2.32), Core 0.11 and DAG-ML 0.13. Direct Methods scores return R² of zero for imperfect fits on constant targets. The grouped probe still refuses constant targets.
-Requires Methods 1.11, DAG-ML 0.13 and nirs4all Core 0.11. The next version is
-0.4.0, because some results change.
 
 ### Changed
 - The local outlier factor follows the published definition of Methods 1.11: all
